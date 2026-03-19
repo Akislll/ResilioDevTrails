@@ -4,18 +4,19 @@
 ---
 
 ## 📑 Table of Contents
+## 📑 Table of Contents
 
-- [🚀 Project Overview & Value Proposition](#-project-overview--value-proposition)
-- [🎯 Problem Context & Target Persona](#-problem-context--target-persona)
-- [💡 Solution Overview (Parametric Insurance Approach)](#-solution-overview-parametric-insurance-approach)
-- [🔄 Application Workflow & Persona-Based Scenarios](#-application-workflow--persona-based-scenarios)
-- [📱 Platform Justification (Mobile-First vs Web)](#-platform-justification-mobile-first-vs-web)
-- [🧠 System Architecture](#-system-architecture)
-- [🤖 AI/ML Integration & Risk Modeling](#-aiml-integration--risk-modeling)
-- [💰 Weekly Premium Model & Parametric Triggers](#-weekly-premium-model--parametric-triggers)
-- [Adversarial Defense & Anti-Spoofing Strategy](#-adversarial-defense--anti-spoofing-strategy)
-- [⚙️ Tech Stack & Development Strategy](#-tech-stack--development-strategy)
-- [💼 Business Viability & Sustainability](#-business-viability--sustainability)
+- 🚀 [Project Overview & Value Proposition](#-project-overview--value-proposition)
+- 🎯 [Problem Context & Target Persona](#-problem-context--target-persona)
+- 💡 [Solution Overview (Parametric Insurance Approach)](#-solution-overview-parametric-insurance-approach)
+- 🔄 [Application Workflow & Persona-Based Scenarios](#-application-workflow--persona-based-scenarios)
+- 📱 [Platform Justification (Mobile-First vs Web)](#-platform-justification-mobile-first-vs-web)
+- 🧠 [System Architecture](#-system-architecture)
+- 🤖 [AI/ML Integration & Risk Modeling](#-aiml-integration--risk-modeling)
+- 🛡️ [Adversarial Defense & Anti-Spoofing Strategy](#-adversarial-defense--anti-spoofing-strategy)
+- 💰 [Weekly Premium Model & Parametric Triggers](#-weekly-premium-model--parametric-triggers)
+- ⚙️ [Tech Stack & Development Strategy](#-tech-stack--development-strategy)
+- 💼 [Business Viability & Sustainability](#-business-viability--sustainability)
 
 
 ---
