@@ -33,6 +33,7 @@ Resilio introduces a weekly pricing model aligned with the earning patterns of g
 A key differentiator of Resilio is its zero-touch claim experience. The system continuously monitors external data sources, validates disruption events, and automatically initiates payouts when conditions meet predefined thresholds. This transforms insurance from a reactive process into a real-time income protection mechanism.
 
 By combining parametric triggers, intelligent automation, and fraud-resistant validation, Resilio provides a scalable and reliable solution that strengthens financial resilience for gig workers while maintaining operational efficiency for insurers.
+
 ---
 
 ![Resilio vs Traditional Insurance](./assets/resilio-vs-traditional.jpeg)
@@ -1101,7 +1102,7 @@ Resilio is built using a **production-oriented, scalable tech stack** optimized 
 ### 🔹 AI/ML Layer
 
 - Python  
-- Scikit-learn / TensorFlow  
+- Scikit-learn  
 
 **Why:**
 - Strong ecosystem for machine learning  
@@ -1125,7 +1126,7 @@ Resilio is built using a **production-oriented, scalable tech stack** optimized 
 
 ### 🔹 Payment Integration
 
-- Stripe API / Razorpay  
+- Stripe API  
 
 **Why:**
 - Secure and reliable payment processing  
@@ -1147,7 +1148,7 @@ Resilio is built using a **production-oriented, scalable tech stack** optimized 
 ### 🔹 Admin Dashboard (Web)
 
 - React.js  
-- Chart.js / Recharts  
+- Chart.js 
 
 **Why:**
 - Interactive data visualization  
