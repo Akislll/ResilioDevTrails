@@ -3,7 +3,7 @@
 
 ---
 
-## 📑 Table of Contents
+
 ## 📑 Table of Contents
 
 - 🚀 [Project Overview & Value Proposition](#-project-overview--value-proposition)
@@ -13,8 +13,8 @@
 - 📱 [Platform Justification (Mobile-First vs Web)](#-platform-justification-mobile-first-vs-web)
 - 🧠 [System Architecture](#-system-architecture)
 - 🤖 [AI/ML Integration & Risk Modeling](#-aiml-integration--risk-modeling)
-- 🛡️ [Adversarial Defense & Anti-Spoofing Strategy](#-adversarial-defense--anti-spoofing-strategy)
 - 💰 [Weekly Premium Model & Parametric Triggers](#-weekly-premium-model--parametric-triggers)
+- 🛡️ [Adversarial Defense and Anti Spoofing Strategy](#-adversarial-defense--anti-spoofing-strategy)
 - ⚙️ [Tech Stack & Development Strategy](#-tech-stack--development-strategy)
 - 💼 [Business Viability & Sustainability](#-business-viability--sustainability)
 
@@ -868,7 +868,7 @@ Instead of binary triggers, the system estimates **disruption magnitude**:
 > The integration of risk-based pricing with multi-signal parametric triggers enables a precise, scalable, and real-time compensation system that directly maps external disruptions to financial outcomes.
 
 ---
-## 🛡️ Adversarial Defense & Anti-Spoofing Strategy
+## 🛡️ Adversarial Defense and Anti Spoofing Strategy
 
 ### 🔹 Threat Context
 
