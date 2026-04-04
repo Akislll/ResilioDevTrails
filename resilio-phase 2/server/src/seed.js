@@ -8,44 +8,40 @@ export async function seedIfNeeded() {
   const workerEmail = "worker@resilio.app";
   const adminEmail = "admin@resilio.app";
 
-  let worker = await User.findOne({ email: workerEmail });
-  let admin = await User.findOne({ email: adminEmail });
+  const workerPasswordHash = await bcrypt.hash("Password@123", 10);
+  const adminPasswordHash = await bcrypt.hash("Admin@123", 10);
 
-  if (!worker) {
-    const workerPassword = await bcrypt.hash("Password@123", 10);
-
-    worker = await User.create({
+  const worker = await User.findOneAndUpdate(
+    { email: workerEmail },
+    {
       name: "Rajesh Kumar",
       phone: "+91 98765 43210",
       email: workerEmail,
-      passwordHash: workerPassword,
+      passwordHash: workerPasswordHash,
       role: "worker",
       trustScore: 94,
       zones: ["Koramangala", "Indiranagar"],
       platforms: ["Zomato", "Swiggy"],
       protectionDays: 78,
       eventsCovered: 12
-    });
+    },
+    { upsert: true, new: true, setDefaultsOnInsert: true }
+  );
 
-    console.log("Seeded demo worker");
-  }
-
-  if (!admin) {
-    const adminPassword = await bcrypt.hash("Admin@123", 10);
-
-    admin = await User.create({
+  await User.findOneAndUpdate(
+    { email: adminEmail },
+    {
       name: "Admin User",
       phone: "+91 90000 11111",
       email: adminEmail,
-      passwordHash: adminPassword,
+      passwordHash: adminPasswordHash,
       role: "admin",
       trustScore: 99
-    });
+    },
+    { upsert: true, new: true, setDefaultsOnInsert: true }
+  );
 
-    console.log("Seeded demo admin");
-  }
-
-  let policy = await Policy.findOne({ user: worker._id });
+  let policy = await Policy.findOne({ user: worker._id, status: "active" });
 
   if (!policy) {
     policy = await Policy.create({
@@ -62,8 +58,6 @@ export async function seedIfNeeded() {
         recommendation: "Balanced cover with moderate high-risk urban zone exposure."
       }
     });
-
-    console.log("Seeded demo policy");
   }
 
   const existingClaim = await Claim.findOne({ user: worker._id });
@@ -89,7 +83,7 @@ export async function seedIfNeeded() {
       status: "credited",
       creditedAt: new Date()
     });
-
-    console.log("Seeded demo claim and payout");
   }
+
+  console.log("Demo accounts reset and ensured");
 }
