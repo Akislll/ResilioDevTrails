@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold: #d4af37;
+  --color-app: #070707;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  font-family: Inter, system-ui, sans-serif;
+  background:
+    radial-gradient(circle at top center, rgba(80, 200, 120, 0.08), transparent 34%),
+    radial-gradient(circle at center, rgba(212, 175, 55, 0.05), transparent 22%),
+    #070707;
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: 0.02em;
+}
+
+.bg-app {
+  background:
+    radial-gradient(circle at top center, rgba(80, 200, 120, 0.08), transparent 34%),
+    radial-gradient(circle at center, rgba(212, 175, 55, 0.05), transparent 22%),
+    #070707;
+}
+
+.hero-grid::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(212,175,55,0.8) 0 2px, transparent 3px),
+    radial-gradient(circle at 75% 12%, rgba(212,175,55,0.7) 0 2px, transparent 3px),
+    radial-gradient(circle at 80% 70%, rgba(212,175,55,0.7) 0 2px, transparent 3px),
+    radial-gradient(circle at 20% 80%, rgba(212,175,55,0.6) 0 2px, transparent 3px);
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.panel {
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  background: linear-gradient(180deg, rgba(0,0,0,0.82), rgba(15,15,15,0.7));
+  box-shadow:
+    0 0 0 1px rgba(212,175,55,0.05) inset,
+    0 20px 50px rgba(0,0,0,0.4),
+    0 0 24px rgba(212,175,55,0.05);
+  border-radius: 1.5rem;
+  backdrop-filter: blur(10px);
+}
+
+.btn-gold,
+.btn-dark,
+.field {
+  border-radius: 1rem;
+  padding: 0.9rem 1.15rem;
+  transition: 160ms ease;
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, #e1bd4c, #c99b14);
+  color: #111;
+  font-weight: 700;
+}
+
+.btn-gold:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(212,175,55,0.2);
+}
+
+.btn-dark {
+  border: 1px solid rgba(212,175,55,0.28);
+  background: rgba(255,255,255,0.04);
+  color: var(--color-gold);
+}
+
+.btn-dark:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+.field {
+  width: 100%;
+  border: 1px solid rgba(212,175,55,0.24);
+  background: rgba(255,255,255,0.04);
+  color: white;
+  outline: none;
+}
+
+.field:focus {
+  border-color: rgba(212,175,55,0.8);
+  box-shadow: 0 0 0 3px rgba(212,175,55,0.1);
+}
+
+.auth-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background:
+    radial-gradient(circle at top center, rgba(212,175,55,0.08), transparent 30%),
+    #070707;
+}
