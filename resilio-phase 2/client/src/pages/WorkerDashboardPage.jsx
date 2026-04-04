@@ -139,7 +139,7 @@ export default function WorkerDashboardPage() {
             <li>4. Credit payout without manual claim filing.</li>
           </ol>
           <div className="mt-6 rounded-2xl border border-gold/20 bg-gold/10 p-4 text-gold">
-            Best UX recommendation: keep the worker out of paperwork. Show event proof, payout estimate, and payout status, not forms.
+           Zero-touch insurance. No forms. Instant payouts.
           </div>
         </Card>
       </div>
