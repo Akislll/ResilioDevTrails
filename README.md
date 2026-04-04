@@ -1,6 +1,10 @@
-# Resilio
-### AI-Powered Parametric Income Protection for Gig Workers
+# Resilio- Protect Your Worker
+### Phase 2 Submission | Team TechTrio  
 
+## Live Demo
+
+https://resiliodevtrails.onrender.com
+---
 ## Table of Contents
 
 1. [Project Overview & Value Proposition](#project-overview--value-proposition)
