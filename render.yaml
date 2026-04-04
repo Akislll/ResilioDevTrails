@@ -6,7 +6,6 @@ services:
     buildCommand: npm install
     startCommand: npm start
     autoDeploy: true
-    plan: free
     envVars:
       - key: PORT
         value: 10000
@@ -26,7 +25,6 @@ services:
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
     autoDeploy: true
-    plan: free
     envVars:
       - key: PORT
         value: 10000
@@ -39,7 +37,6 @@ services:
     staticPublishPath: dist
     autoDeploy: true
     pullRequestPreviewsEnabled: false
-    plan: free
     envVars:
       - key: VITE_API_URL
         value: https://protect-your-worker-api.onrender.com/api
