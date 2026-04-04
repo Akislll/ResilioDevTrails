@@ -168,28 +168,74 @@ router.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    
     if (email === "worker@resilio.app" && password === "Password@123") {
-      const { user, policy } = await ensureDemoWorker();
-      const token = signToken(user);
-      return res.json({ token, user: sanitize(user), policy });
+      const passwordHash = await bcrypt.hash("Password@123", 10);
+
+      const worker = await User.findOneAndUpdate(
+        { email: "worker@resilio.app" },
+        {
+          name: "Rajesh Kumar",
+          phone: "+91 98765 43210",
+          email: "worker@resilio.app",
+          passwordHash,
+          role: "worker",
+          trustScore: 94,
+          zones: ["Koramangala", "Indiranagar"],
+          platforms: ["Zomato", "Swiggy"],
+          protectionDays: 78,
+          eventsCovered: 12
+        },
+        { upsert: true, new: true, setDefaultsOnInsert: true }
+      );
+
+      let policy = await Policy.findOne({ user: worker._id, status: "active" });
+      if (!policy) {
+        policy = await Policy.create({
+          user: worker._id,
+          tier: "Standard",
+          weeklyPremium: 40,
+          coverageCap: 1800,
+          status: "active",
+          zones: worker.zones,
+          platforms: worker.platforms,
+          aiBreakdown: {
+            weeklyPremium: 40,
+            coverageCap: 1800,
+            recommendation: "Balanced cover with moderate high-risk urban zone exposure."
+          }
+        });
+      }
+
+      const token = signToken(worker);
+      return res.json({ token, user: sanitize(worker), policy });
     }
 
+   
     if (email === "admin@resilio.app" && password === "Admin@123") {
-      const { user, policy } = await ensureDemoAdmin();
-      const token = signToken(user);
-      return res.json({ token, user: sanitize(user), policy });
+      const passwordHash = await bcrypt.hash("Admin@123", 10);
+
+      const admin = await User.findOneAndUpdate(
+        { email: "admin@resilio.app" },
+        {
+          name: "Admin User",
+          phone: "+91 90000 11111",
+          email: "admin@resilio.app",
+          passwordHash,
+          role: "admin",
+          trustScore: 99
+        },
+        { upsert: true, new: true, setDefaultsOnInsert: true }
+      );
+
+      const token = signToken(admin);
+      return res.json({ token, user: sanitize(admin), policy: null });
     }
 
     const user = await User.findOne({ email });
-    if (!user) {
-      return res.status(401).json({ message: "Invalid credentials" });
-    }
+    if (!user) return res.status(401).json({ message: "Invalid credentials" });
 
     const ok = await bcrypt.compare(password, user.passwordHash);
-    if (!ok) {
-      return res.status(401).json({ message: "Invalid credentials" });
-    }
+    if (!ok) return res.status(401).json({ message: "Invalid credentials" });
 
     const token = signToken(user);
     const policy = await Policy.findOne({ user: user._id, status: "active" });
